@@ -8,7 +8,7 @@
 
 [![Web](https://img.shields.io/badge/Web-React%2019%20%2B%20Vite%208-4F46E5?style=flat-square)](#web-console-orbixa-web)
 [![Mobile](https://img.shields.io/badge/Mobile-Expo%20SDK%2058%20%2B%20RN-7C3AED?style=flat-square)](#mobile-app-orbixa-app)
-[![Status](https://img.shields.io/badge/Stage-UI%20Preview%20(Local%20Mock%20State)-06B6D4?style=flat-square)](#current-implementation-status)
+[![Status](https://img.shields.io/badge/Stage-Frontend%20UI%20(No%20Backend%20Yet)-06B6D4?style=flat-square)](#current-implementation-status)
 
 </div>
 
@@ -33,7 +33,7 @@
 │   └── src/
 │       ├── assets/             # Orbixa logo icon, lockup, and glassmorphic artwork
 │       ├── components/         # WebSplash, Shell, CommandPalette, Charts
-│       ├── data/mockData.js    # Workspace, plans, teams, employees, channels, audit seed data
+│       ├── data/appData.js     # Pricing plans, nav structure, and empty initial state
 │       └── pages/              # AuthPage (Sign In + 5-step Create Company), Overview,
 │                               # PeoplePage, ChannelsPage, SecurityPage, ActivityPage,
 │                               # CompanySettingsPage, ProfilePage, MemberPortalPage
@@ -128,4 +128,4 @@ All demo/mock seed data and test accounts have been removed. Both apps start cle
 
 ## Current Implementation Status
 
-Both `orbixa-web` and `orbixa-app` are currently **interactive UI previews** powered by local React state and seed data (`mockData.js` / `mock-data.ts`). Real backend services, PostgreSQL Row-Level Security (RLS) tenant isolation, and native client-side E2EE (OpenMLS / SQLCipher) are planned for the backend implementation phase and are not yet connected.
+Both `orbixa-web` and `orbixa-app` are currently **frontend apps with empty initial state** (no mock seed data). Real backend services, PostgreSQL Row-Level Security (RLS) tenant isolation, and native client-side E2EE (OpenMLS / SQLCipher) are planned for the backend implementation phase and are not yet connected.

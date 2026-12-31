@@ -17,7 +17,6 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { INITIAL_CSV_ROWS } from '../data/mockData';
 
 const TEAM_PALETTE = ['#4F46E5', '#0284C7', '#0D9488', '#7C3AED', '#D97706'];
 
@@ -1156,25 +1155,9 @@ export default function PeoplePage({
                 <div className="text-[11.5px] text-slate-500">No CSV file loaded yet</div>
               </button>
 
-              {INITIAL_CSV_ROWS.length === 0 ? (
-                <div className="p-6 text-center text-[12px] text-slate-500 border border-slate-200 rounded-xl">
-                  No employees queued for import.
-                </div>
-              ) : (
-                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
-                  {INITIAL_CSV_ROWS.map((r) => (
-                    <div key={r.email} className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px]">
-                      <div className="min-w-0">
-                        <div className="font-semibold text-slate-900 truncate">{r.name}</div>
-                        <div className="text-[11px] text-slate-500 truncate">{r.email} · {r.dept}</div>
-                      </div>
-                      <span className={`pill-badge shrink-0 ${r.status === 'VALID' ? 'pill-em' : r.status === 'DUPLICATE' ? 'pill-am' : 'pill-ro'}`}>
-                        {r.status === 'VALID' ? 'Ready' : r.status === 'DUPLICATE' ? 'Already added' : 'Blocked domain'}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div className="p-6 text-center text-[12px] text-slate-500 border border-slate-200 rounded-xl">
+                No employees queued for import.
+              </div>
             </div>
 
             <div className="p-4 border-t border-slate-100 flex flex-col gap-2">

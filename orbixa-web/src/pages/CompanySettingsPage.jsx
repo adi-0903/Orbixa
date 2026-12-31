@@ -17,7 +17,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { INITIAL_INVOICES, PLANS } from '../data/mockData';
+import { INITIAL_INVOICES, PLANS } from '../data/appData';
 
 export default function CompanySettingsPage({
   workspace,

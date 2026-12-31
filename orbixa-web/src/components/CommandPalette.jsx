@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { NAV_ITEMS } from '../data/mockData';
+import { NAV_ITEMS } from '../data/appData';
 
 export default function CommandPalette({ open, onClose, onNavigate, employees, channels, currentUser }) {
   const [query, setQuery] = useState('');

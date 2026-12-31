@@ -13,7 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { NAV_ITEMS, WORKSPACE } from '../data/mockData';
+import { NAV_ITEMS, WORKSPACE } from '../data/appData';
 import orbixaIcon from '../assets/orbixa-icon.png';
 
 const ICONS = {

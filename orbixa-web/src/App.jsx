@@ -12,7 +12,7 @@ import {
   INITIAL_ENDPOINTS,
   NAV_ITEMS,
   WORKSPACE,
-} from './data/mockData';
+} from './data/appData';
 import ActivityPage from './pages/ActivityPage';
 import AuthPage from './pages/AuthPage';
 import ChannelsPage from './pages/ChannelsPage';

@@ -18,7 +18,7 @@ import {
   PEOPLE,
   TaskItem,
   WORKSPACE,
-} from '@/data/mock-data';
+} from '@/data/app-data';
 
 interface OrbixaContextValue {
   workspace: typeof WORKSPACE;

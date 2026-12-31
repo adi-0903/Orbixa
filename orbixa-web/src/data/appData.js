@@ -102,8 +102,6 @@ export const INITIAL_DEPARTMENTS = [];
 
 export const INITIAL_EMPLOYEES = [];
 
-export const INITIAL_CSV_ROWS = [];
-
 export const INITIAL_CHANNELS = [];
 
 export const INITIAL_ANNOUNCEMENTS = [];
