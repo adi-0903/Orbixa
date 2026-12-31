@@ -109,16 +109,12 @@ Verification scripts in `orbixa-app`:
 
 ---
 
-## Demo Accounts (Preview Workspace: `Kestrel Labs`)
+## Authentication & Data State
 
-Any password with `4+` characters (or any `6` digits in **Email OTP** mode) works in preview mode:
+All demo/mock seed data and test accounts have been removed. Both apps start clean with empty workspaces, empty directories, empty chats, and blank login forms:
 
-| Platform | Role | Email | Notes |
-| :--- | :--- | :--- | :--- |
-| **Web** | Owner | `elena.vance@kestrel.co` | Full 6-tab Owner console |
-| **Web** | Admin | `lukas.weber@kestrel.co` | Scoped 3-tab Admin view (`sora.takahashi@kestrel.co`, `david.k@kestrel.co` also available) |
-| **Mobile** | Dept. Manager | `maya.sato@kestrel.co` | Includes Manager tools in **Team** & `+` Quick Jump |
-| **Mobile** | Employee | `claire.moreau@kestrel.co` | Standard Employee mobile view |
+- **Web (`orbixa-web`):** Owners can step through the **Create Company** wizard to initialize a blank isolated workspace locally; sign-in requires a connected backend API.
+- **Mobile (`orbixa-app`):** Starts cleanly on **Splash → Welcome → Login** with blank email/password fields; live sign-in, messaging, and sync require a connected backend API.
 
 ---
 

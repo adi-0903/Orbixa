@@ -16,7 +16,7 @@ export default function PeopleDirectoryScreen() {
   const [dept, setDept] = useState('ALL');
   const isMgr = user?.role === 'DEPT_MGR';
 
-  const depts = ['ALL', 'Engineering', 'Security', 'Design', 'Operations'];
+  const depts = ['ALL', ...Array.from(new Set(people.map((p) => p.dept).filter(Boolean)))];
   const filtered = people.filter((p) => {
     if (dept !== 'ALL' && p.dept !== dept) return false;
     const q = query.trim().toLowerCase();
@@ -76,12 +76,19 @@ export default function PeopleDirectoryScreen() {
         </ScrollView>
 
         <View style={styles.listCard}>
+          {filtered.length === 0 && (
+            <View style={{ padding: 28, alignItems: 'center' }}>
+              <Text style={{ fontSize: 13.5, color: COLORS.muted }}>No team members yet.</Text>
+            </View>
+          )}
           {filtered.map((p, idx) => {
             const conv = conversations.find((c) => c.peerId === p.id);
             return (
               <Pressable
                 key={p.id}
-                onPress={() => router.push(`/chat/${conv?.id || 'dm-lukas'}`)}
+                onPress={() => {
+                  if (conv) router.push(`/chat/${conv.id}`);
+                }}
                 style={({ pressed }) => [
                   styles.row,
                   idx > 0 && styles.rowSep,

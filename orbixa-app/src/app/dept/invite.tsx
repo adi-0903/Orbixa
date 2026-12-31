@@ -7,7 +7,7 @@ import { useOrbixa } from '@/context/orbixa-context';
 import { COLORS, FONTS } from '@/constants/orbixa-theme';
 
 export default function DepartmentInviteScreen() {
-  const { deptSubTeams, addDeptInvite, showToast } = useOrbixa();
+  const { user, deptSubTeams, addDeptInvite, showToast } = useOrbixa();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subTeam, setSubTeam] = useState('');
@@ -25,7 +25,7 @@ export default function DepartmentInviteScreen() {
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
-      <BlueprintHeader eyebrow="ENGINEERING · REQUEST" title="Invite member" onBack={() => router.back()} />
+      <BlueprintHeader eyebrow={`${(user?.dept || 'DEPARTMENT').toUpperCase()} · REQUEST`} title="Invite member" onBack={() => router.back()} />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.noteBox}>
           <Text style={styles.noteTxt}>
@@ -35,11 +35,11 @@ export default function DepartmentInviteScreen() {
 
         <View>
           <Text style={styles.label}>Full Name</Text>
-          <TextInput value={name} onChangeText={setName} placeholder="e.g. Rafael Silva" placeholderTextColor={COLORS.mist} style={styles.input} />
+          <TextInput value={name} onChangeText={setName} placeholder="Full name" placeholderTextColor={COLORS.mist} style={styles.input} />
         </View>
         <View>
           <Text style={styles.label}>Work Email</Text>
-          <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="name@kestrellabs.io" placeholderTextColor={COLORS.mist} style={styles.input} />
+          <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="name@company.com" placeholderTextColor={COLORS.mist} style={styles.input} />
         </View>
         <View>
           <Text style={styles.label}>Sub-team (Optional)</Text>

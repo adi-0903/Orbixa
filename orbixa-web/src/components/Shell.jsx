@@ -52,9 +52,9 @@ export default function Shell({
 
   const isOwnerRole = currentUser?.role === 'OWNER';
   const visibleNavItems = isOwnerRole ? NAV_ITEMS : NAV_ITEMS.filter((n) => !n.ownerOnly);
-  const displayInitials = currentUser?.initials || 'EV';
-  const displayName = currentUser?.name || 'Elena Vance';
-  const displayEmail = currentUser?.email || 'elena.vance@kestrel.co';
+  const displayInitials = currentUser?.initials || '?';
+  const displayName = currentUser?.name || 'Account';
+  const displayEmail = currentUser?.email || '';
   const displayRole = isOwnerRole ? 'Business Owner' : 'Workspace Admin';
 
   useEffect(() => {

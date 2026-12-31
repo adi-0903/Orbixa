@@ -51,18 +51,12 @@ export default function WorkspaceLookupScreen() {
                 onChangeText={setSlug}
                 autoCapitalize="none"
                 autoCorrect={false}
-                placeholder="kestrel"
+                placeholder="your-company"
                 placeholderTextColor={COLORS.mist}
                 style={styles.input}
               />
               <Text style={styles.suffix}>.orbixa.app</Text>
             </View>
-          </View>
-
-          <View style={styles.demoCard}>
-            <Text style={styles.demoLabel}>DEMO WORKSPACE</Text>
-            <Text style={styles.demoTitle}>Kestrel Labs</Text>
-            <Text style={styles.demoSub}>kestrel.orbixa.app · Verified isolated tenant</Text>
           </View>
         </View>
 
@@ -102,17 +96,6 @@ const styles = StyleSheet.create({
   },
   input: { flex: 1, fontSize: 15, fontWeight: '600', color: COLORS.ink, fontFamily: FONTS.mono },
   suffix: { fontFamily: FONTS.mono, fontSize: 12.5, color: COLORS.muted },
-  demoCard: {
-    borderRadius: 14,
-    backgroundColor: COLORS.surfaceSub,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    padding: 14,
-    gap: 2,
-  },
-  demoLabel: { fontFamily: FONTS.mono, fontSize: 9.5, fontWeight: '700', color: COLORS.indigo, letterSpacing: 0.9 },
-  demoTitle: { fontSize: 15, fontWeight: '700', color: COLORS.ink, marginTop: 2 },
-  demoSub: { fontFamily: FONTS.mono, fontSize: 11, color: COLORS.muted },
   footRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   footText: { fontFamily: FONTS.mono, fontSize: 10.5, color: COLORS.muted },
 });

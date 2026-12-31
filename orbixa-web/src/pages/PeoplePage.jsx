@@ -158,7 +158,7 @@ export default function PeoplePage({
   const promoCandidates = employees.filter(
     (e) => e.status === 'ACTIVE' && (e.role === 'DEPT. MGR' || e.role === 'EMPLOYEE')
   );
-  const validCsvRows = INITIAL_CSV_ROWS.filter((r) => r.status === 'VALID');
+  const validCsvRows = [];
 
   const handleAddSubmit = (e) => {
     e.preventDefault();
@@ -1017,7 +1017,7 @@ export default function PeoplePage({
               )}
               <div>
                 <label className="text-[12px] font-semibold text-slate-700 block mb-1">Full Name</label>
-                <input className="field-inp" placeholder="e.g. Priya Menon" value={newName} onChange={(e) => setNewName(e.target.value)} />
+                <input className="field-inp" placeholder="Full name" value={newName} onChange={(e) => setNewName(e.target.value)} />
               </div>
               <div>
                 <label className="text-[12px] font-semibold text-slate-700 block mb-1">Work Email</label>
@@ -1148,27 +1148,33 @@ export default function PeoplePage({
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               <button
                 type="button"
-                onClick={() => onToast(`Sample CSV validated against @${workspace.domain}.`)}
+                onClick={() => onToast(`CSV import requires a backend parser — no sample rows loaded.`)}
                 className="w-full p-5 rounded-xl border-2 border-dashed border-slate-200 hover:border-indigo-300 bg-slate-50/60 text-center space-y-1 transition-colors"
               >
                 <Upload size={20} className="mx-auto text-indigo-600" />
                 <div className="text-[13px] font-semibold text-slate-800">Drop CSV file or click to validate</div>
-                <div className="text-[11.5px] text-slate-500">Sample preview loaded · {validCsvRows.length} ready to add</div>
+                <div className="text-[11.5px] text-slate-500">No CSV file loaded yet</div>
               </button>
 
-              <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
-                {INITIAL_CSV_ROWS.map((r) => (
-                  <div key={r.email} className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px]">
-                    <div className="min-w-0">
-                      <div className="font-semibold text-slate-900 truncate">{r.name}</div>
-                      <div className="text-[11px] text-slate-500 truncate">{r.email} · {r.dept}</div>
+              {INITIAL_CSV_ROWS.length === 0 ? (
+                <div className="p-6 text-center text-[12px] text-slate-500 border border-slate-200 rounded-xl">
+                  No employees queued for import.
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                  {INITIAL_CSV_ROWS.map((r) => (
+                    <div key={r.email} className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px]">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-slate-900 truncate">{r.name}</div>
+                        <div className="text-[11px] text-slate-500 truncate">{r.email} · {r.dept}</div>
+                      </div>
+                      <span className={`pill-badge shrink-0 ${r.status === 'VALID' ? 'pill-em' : r.status === 'DUPLICATE' ? 'pill-am' : 'pill-ro'}`}>
+                        {r.status === 'VALID' ? 'Ready' : r.status === 'DUPLICATE' ? 'Already added' : 'Blocked domain'}
+                      </span>
                     </div>
-                    <span className={`pill-badge shrink-0 ${r.status === 'VALID' ? 'pill-em' : r.status === 'DUPLICATE' ? 'pill-am' : 'pill-ro'}`}>
-                      {r.status === 'VALID' ? 'Ready' : r.status === 'DUPLICATE' ? 'Already added' : 'Blocked domain'}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="p-4 border-t border-slate-100 flex flex-col gap-2">
@@ -1181,7 +1187,7 @@ export default function PeoplePage({
                 <button type="button" onClick={() => setShowCsv(false)} className="btn-lt flex-1 !h-10">Cancel</button>
                 <button
                   type="button"
-                  disabled={seatLimit !== null && validCsvRows.length > remainingSeats}
+                  disabled={validCsvRows.length === 0 || (seatLimit !== null && validCsvRows.length > remainingSeats)}
                   onClick={() => {
                     onBulkCreate(validCsvRows);
                     setShowCsv(false);

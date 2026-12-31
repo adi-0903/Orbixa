@@ -19,11 +19,11 @@ export default function ChatsListScreen() {
     <View style={styles.root}>
       <StatusBar style="dark" />
       <BlueprintHeader
-        eyebrow={workspace.name}
+        eyebrow={workspace.name || 'Orbixa'}
         title="Chats"
         right={
           <StatusPill
-            label={unreadTotal > 0 ? `${unreadTotal} unread` : 'All read'}
+            label={unreadTotal > 0 ? `${unreadTotal} unread` : '0 unread'}
             tone={unreadTotal > 0 ? 'indigo' : 'emerald'}
           />
         }
@@ -45,34 +45,47 @@ export default function ChatsListScreen() {
               <Text style={styles.encryptedText}>Private &amp; encrypted</Text>
             </View>
           </View>
-          <View style={styles.pinnedGrid}>
-            {pinned.map((p) => {
-              const conv = conversations.find((c) => c.peerId === p.id);
-              return (
-                <Pressable
-                  key={p.id}
-                  onPress={() => router.push(`/chat/${conv?.id || 'dm-lukas'}`)}
-                  style={styles.pinnedItem}
-                >
-                  <AvatarTile
-                    initials={p.initials}
-                    size={44}
-                    bg={p.avatarBg}
-                    online={p.online}
-                    radius={14}
-                  />
-                  <Text style={styles.pinnedName} numberOfLines={1}>
-                    {p.firstName}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          {pinned.length === 0 ? (
+            <Text style={{ fontSize: 12.5, color: COLORS.textDarkDim, paddingVertical: 8 }}>
+              No pinned people yet.
+            </Text>
+          ) : (
+            <View style={styles.pinnedGrid}>
+              {pinned.map((p) => {
+                const conv = conversations.find((c) => c.peerId === p.id);
+                return (
+                  <Pressable
+                    key={p.id}
+                    onPress={() => {
+                      if (conv) router.push(`/chat/${conv.id}`);
+                    }}
+                    style={styles.pinnedItem}
+                  >
+                    <AvatarTile
+                      initials={p.initials}
+                      size={44}
+                      bg={p.avatarBg}
+                      online={p.online}
+                      radius={14}
+                    />
+                    <Text style={styles.pinnedName} numberOfLines={1}>
+                      {p.firstName}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          )}
         </View>
 
         {/* Recent Conversations */}
         <Text style={styles.sectionLabel}>Recent Messages</Text>
         <View style={styles.listCard}>
+          {conversations.length === 0 && (
+            <View style={{ padding: 28, alignItems: 'center' }}>
+              <Text style={{ fontSize: 13.5, color: COLORS.muted }}>No conversations yet.</Text>
+            </View>
+          )}
           {conversations.map((c, idx) => (
             <Pressable
               key={c.id}

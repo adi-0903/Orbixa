@@ -53,10 +53,21 @@ export default function EncryptedSearchScreen() {
 
         <Text style={styles.section}>People ({peopleMatches.length})</Text>
         <View style={styles.card}>
+          {peopleMatches.length === 0 && (
+            <View style={{ padding: 16 }}>
+              <Text style={styles.rowSub}>No matching people.</Text>
+            </View>
+          )}
           {peopleMatches.slice(0, 4).map((p, i) => {
             const conv = conversations.find((c) => c.peerId === p.id);
             return (
-              <Pressable key={p.id} onPress={() => router.push(`/chat/${conv?.id || 'dm-lukas'}`)} style={[styles.row, i > 0 && styles.sep]}>
+              <Pressable
+                key={p.id}
+                onPress={() => {
+                  if (conv) router.push(`/chat/${conv.id}`);
+                }}
+                style={[styles.row, i > 0 && styles.sep]}
+              >
                 <View>
                   <Text style={styles.rowTitle}>{p.name}</Text>
                   <Text style={styles.rowSub}>ID: {p.id} · {p.dept}</Text>

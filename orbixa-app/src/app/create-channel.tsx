@@ -10,7 +10,7 @@ export default function CreateChannelScreen() {
   const { createChannel, showToast } = useOrbixa();
   const [name, setName] = useState('');
   const [type, setType] = useState<'PRIVATE' | 'TEAM' | 'BROADCAST'>('PRIVATE');
-  const [dept, setDept] = useState('Engineering');
+  const [dept, setDept] = useState('');
 
   const handleCreate = () => {
     if (name.trim().length < 2) {
@@ -53,14 +53,14 @@ export default function CreateChannelScreen() {
         </View>
 
         <View>
-          <Text style={styles.label}>Department</Text>
-          <View style={styles.typeRow}>
-            {['Engineering', 'Security', 'Design', 'Operations'].map((d) => (
-              <Pressable key={d} onPress={() => setDept(d)} style={[styles.typeChip, dept === d && styles.typeChipOn]}>
-                <Text style={[styles.typeTxt, dept === d && { color: '#FFFFFF' }]}>{d}</Text>
-              </Pressable>
-            ))}
-          </View>
+          <Text style={styles.label}>Department (Optional)</Text>
+          <TextInput
+            value={dept}
+            onChangeText={setDept}
+            placeholder="Enter department name"
+            placeholderTextColor={COLORS.mist}
+            style={styles.input}
+          />
         </View>
 
         <PrimaryButton label="Create Group" variant="dark" onPress={handleCreate} style={{ marginTop: 10 }} />

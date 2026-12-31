@@ -1,30 +1,26 @@
 import React from 'react';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import Download from 'lucide-react-native/icons/download';
 import FileText from 'lucide-react-native/icons/file-text';
 import { StyleSheet, Text, View } from 'react-native';
-import { BlueprintHeader, PrimaryButton, StatusPill } from '@/components/orbixa-ui';
-import { useOrbixa } from '@/context/orbixa-context';
+import { BlueprintHeader, PrimaryButton } from '@/components/orbixa-ui';
 import { COLORS, FONTS } from '@/constants/orbixa-theme';
 
 export default function MediaViewerScreen() {
-  const { showToast } = useOrbixa();
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      <BlueprintHeader dark eyebrow="ENCRYPTED ATTACHMENT" title="Q4_Spec.pdf" onBack={() => router.back()} right={<StatusPill label="AES-256" tone="darkEmerald" />} />
+      <BlueprintHeader dark eyebrow="ATTACHMENT" title="Media Viewer" onBack={() => router.back()} />
       <View style={styles.body}>
         <View style={styles.previewBox}>
           <FileText size={48} color={COLORS.indigoLight} strokeWidth={1.5} />
-          <Text style={styles.fileName}>Q4_Spec.pdf</Text>
-          <Text style={styles.fileMeta}>4.2 MB · EXIF &amp; metadata stripped · Encrypted preview</Text>
+          <Text style={styles.fileName}>No attachment selected</Text>
+          <Text style={styles.fileMeta}>Open a file from a chat to view it here.</Text>
         </View>
         <PrimaryButton
-          label="Download Encrypted Copy (Preview)"
+          label="Go Back"
           variant="white"
-          icon={<Download size={16} color={COLORS.obsidian} />}
-          onPress={() => showToast('File preview saved locally.')}
+          onPress={() => router.back()}
         />
       </View>
     </View>
@@ -47,5 +43,5 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   fileName: { fontSize: 18, fontWeight: '700', color: '#FFFFFF' },
-  fileMeta: { fontFamily: FONTS.mono, fontSize: 10.5, color: COLORS.textDarkDim, textAlign: 'center' },
+  fileMeta: { fontFamily: FONTS.mono, fontSize: 11, color: COLORS.textDarkDim, textAlign: 'center' },
 });

@@ -8,15 +8,16 @@ import { useOrbixa } from '@/context/orbixa-context';
 import { COLORS, FONTS } from '@/constants/orbixa-theme';
 
 export default function DepartmentChannelsScreen() {
-  const { channels, deptSubTeams, addDeptSubTeam } = useOrbixa();
+  const { user, channels, deptSubTeams, addDeptSubTeam } = useOrbixa();
   const [newSub, setNewSub] = useState('');
-  const deptCh = channels.filter((c) => c.dept === 'Engineering' || c.dept === 'Security');
+  const deptName = user?.dept || '';
+  const deptCh = deptName ? channels.filter((c) => c.dept === deptName) : channels;
 
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
       <BlueprintHeader
-        eyebrow="ENGINEERING"
+        eyebrow={(deptName || 'DEPARTMENT').toUpperCase()}
         title="Dept Channels"
         onBack={() => router.back()}
         right={

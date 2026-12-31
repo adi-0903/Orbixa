@@ -92,10 +92,8 @@ export default function OverviewPage({
   ];
   const securityScore = breakdown.reduce((s, b) => s + (b.ok ? b.pts : 0), 0);
 
-  const periodTotal =
-    timeframe === '30D' ? '14,820' : timeframe === '90D' ? '38,640' : '142,910';
-  const periodDelta =
-    timeframe === '30D' ? '+12.4%' : timeframe === '90D' ? '+28.2%' : '+164%';
+  const periodTotal = String(auditLogs.length);
+  const periodDelta = auditLogs.length > 0 ? 'Live count' : 'No activity';
 
   const firstName = (currentUser?.name || 'there').split(' ')[0];
   const latestAnn = announcements[0] || null;
@@ -230,7 +228,7 @@ export default function OverviewPage({
                   <div className="disp text-[26px] text-slate-900 leading-none" style={{ fontWeight: 800 }}>
                     {periodTotal}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1">Messages (counts)</div>
+                  <div className="text-[11px] text-slate-500 mt-1">Logged events</div>
                 </div>
                 <div>
                   <div className="disp text-[26px] text-slate-900 leading-none" style={{ fontWeight: 800 }}>
@@ -273,7 +271,7 @@ export default function OverviewPage({
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-[11.5px]">
             <span className="font-semibold text-emerald-700">● 0 private chats readable</span>
-            <span className="text-slate-500">Hover any point on the chart to inspect exact data</span>
+            <span className="text-slate-500">Live trends connect with your backend API</span>
           </div>
         </section>
 

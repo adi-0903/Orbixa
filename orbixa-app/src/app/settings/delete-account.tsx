@@ -28,7 +28,7 @@ export default function DeleteAccountScreen() {
           <AlertTriangle size={22} color={COLORS.rose} />
           <Text style={styles.warnTitle}>Schedule account deletion</Text>
           <Text style={styles.warnText}>
-            This removes {user?.email || 'your account'} from Kestrel Labs after a 14-day recovery window and signs out all linked devices.
+            This removes {user?.email || 'your account'} from your workspace after a 14-day recovery window and signs out all linked devices.
           </Text>
         </View>
         <View>

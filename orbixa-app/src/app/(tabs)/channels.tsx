@@ -78,6 +78,11 @@ export default function ChannelsListScreen() {
 
         {/* Group Rows */}
         <View style={styles.table}>
+          {rows.length === 0 && !featured && (
+            <View style={{ padding: 28, alignItems: 'center' }}>
+              <Text style={{ fontSize: 13.5, color: COLORS.muted }}>No groups yet.</Text>
+            </View>
+          )}
           {rows.map((ch, idx) => (
             <Pressable
               key={ch.id}

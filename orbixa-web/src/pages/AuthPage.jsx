@@ -35,7 +35,7 @@ const FREE_DOMAINS = new Set([
   'aol.com',
 ]);
 
-const RESERVED_SLUGS = new Set(['admin', 'orbixa', 'api', 'www', 'app', 'auth', 'support', 'kestrel']);
+const RESERVED_SLUGS = new Set(['admin', 'orbixa', 'api', 'www', 'app', 'auth', 'support']);
 
 const INDUSTRIES = [
   'Software & Cloud',
@@ -285,7 +285,7 @@ export default function AuthPage({
     }
     if (loginMethod === 'otp' && !otpSent) {
       setOtpSent(true);
-      onToast(`Demo 6-digit login code sent to ${cleanEmail} (enter any 6 digits).`);
+      onToast(`OTP delivery requires a connected backend. No email was sent to ${cleanEmail}.`);
       return;
     }
     if (loginMethod === 'otp' && otpCode.trim().length !== 6) {
@@ -298,7 +298,7 @@ export default function AuthPage({
     }
     const found = employees.find((emp) => emp.email.toLowerCase() === cleanEmail);
     if (!found) {
-      setLoginError('Account not found. Contact your company Admin or Owner for access.');
+      setLoginError('No matching account found. Connect a backend or create a company workspace.');
       return;
     }
     if (found.status === 'REVOKED' || found.status === 'SUSPENDED') {

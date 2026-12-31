@@ -51,17 +51,10 @@ export default function ProfilePage({
       lastActive: 'Active now',
       current: true,
     },
-    {
-      id: 'sess-prev',
-      device: 'Chrome on Windows Laptop',
-      location: 'Zurich, CH',
-      lastActive: 'Yesterday, 18:42',
-      current: false,
-    },
   ]);
 
-  // Owner recovery codes (local preview only)
-  const [codes, setCodes] = useState(() => (isOwner ? makePreviewCodes() : []));
+  // Owner recovery codes (generated locally on request only)
+  const [codes, setCodes] = useState([]);
   const [showCodes, setShowCodes] = useState(false);
 
   const handleSaveProfile = (e) => {

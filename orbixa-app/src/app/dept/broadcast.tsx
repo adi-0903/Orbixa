@@ -8,9 +8,10 @@ import { useOrbixa } from '@/context/orbixa-context';
 import { COLORS } from '@/constants/orbixa-theme';
 
 export default function DepartmentBroadcastScreen() {
-  const { sendChannelMessage, channels, showToast } = useOrbixa();
+  const { user, people, sendChannelMessage, channels, showToast } = useOrbixa();
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const deptName = user?.dept || 'your department';
 
   const handleDispatch = () => {
     if (!title.trim() || !body.trim()) {
@@ -18,6 +19,10 @@ export default function DepartmentBroadcastScreen() {
       return;
     }
     const target = channels.find((c) => c.type === 'BROADCAST') || channels[0];
+    if (!target) {
+      showToast('Create an announcement channel first.');
+      return;
+    }
     sendChannelMessage(target.id, `${title.trim()} — ${body.trim()}`, 'broadcast');
     router.back();
   };
@@ -29,7 +34,7 @@ export default function DepartmentBroadcastScreen() {
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.banner}>
           <Megaphone size={16} color={COLORS.emeraldLight} />
-          <Text style={styles.bannerTxt}>Posts to all 18 seats in Engineering</Text>
+          <Text style={styles.bannerTxt}>Posts to {people.length} member{people.length === 1 ? '' : 's'} in {deptName}</Text>
         </View>
         <View>
           <Text style={styles.label}>Headline</Text>

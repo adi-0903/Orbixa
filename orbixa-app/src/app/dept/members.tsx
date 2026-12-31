@@ -7,16 +7,22 @@ import { useOrbixa } from '@/context/orbixa-context';
 import { COLORS, FONTS } from '@/constants/orbixa-theme';
 
 export default function DepartmentMembersScreen() {
-  const { people, showToast } = useOrbixa();
-  const eng = people.filter((p) => p.dept === 'Engineering' || p.dept === 'Security');
+  const { user, people, showToast } = useOrbixa();
+  const deptName = user?.dept || '';
+  const deptMembers = deptName ? people.filter((p) => p.dept === deptName) : people;
 
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
-      <BlueprintHeader eyebrow="SUB-TEAM ROSTER" title="Dept Members" onBack={() => router.back()} right={<StatusPill label={`${eng.length} SHOWN`} tone="indigo" />} />
+      <BlueprintHeader eyebrow="SUB-TEAM ROSTER" title="Dept Members" onBack={() => router.back()} right={<StatusPill label={`${deptMembers.length} SHOWN`} tone="indigo" />} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.card}>
-          {eng.map((m, i) => (
+          {deptMembers.length === 0 && (
+            <View style={{ padding: 24, alignItems: 'center' }}>
+              <Text style={styles.sub}>No members in this department yet.</Text>
+            </View>
+          )}
+          {deptMembers.map((m, i) => (
             <View key={m.id} style={[styles.row, i > 0 && styles.sep]}>
               <AvatarTile initials={m.initials} size={38} bg={m.avatarBg} online={m.online} />
               <View style={{ flex: 1 }}>

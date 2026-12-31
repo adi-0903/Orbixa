@@ -52,22 +52,22 @@ export default function SettingsProfileScreen() {
   const [draftPhone, setDraftPhone] = useState('');
   const [draftCity, setDraftCity] = useState('');
 
-  const displayName = user?.name || 'Claire Moreau';
-  const displayInitials = user?.initials || 'CM';
-  const displayId = user?.id || 'KL-037';
-  const displayEmail = user?.email || 'claire.moreau@kestrel.co';
-  const displayPhone = user?.phone || '+33 6 48 12 90 34';
-  const displayDept = user?.dept || 'Engineering';
-  const displaySubTeam = user?.subTeam || 'Platform';
-  const displayTitle = user?.jobTitle || 'Backend Engineer';
-  const displayOffice = user?.timezone || `${user?.city || 'Paris'} · CET`;
-  const displayManager = user?.managerName || 'Maya Sato';
+  const displayName = user?.name || 'Not signed in';
+  const displayInitials = user?.initials || '—';
+  const displayId = user?.id || '—';
+  const displayEmail = user?.email || '—';
+  const displayPhone = user?.phone || '—';
+  const displayDept = user?.dept || '—';
+  const displaySubTeam = user?.subTeam || '';
+  const displayTitle = user?.jobTitle || '—';
+  const displayOffice = user?.timezone || user?.city || '—';
+  const displayManager = user?.managerName || '—';
   const isMgr = user?.role === 'DEPT_MGR';
 
   const openEdit = () => {
-    setDraftName(displayName);
-    setDraftPhone(displayPhone);
-    setDraftCity(user?.city || 'Paris');
+    setDraftName(user?.name || '');
+    setDraftPhone(user?.phone || '');
+    setDraftCity(user?.city || '');
     setEditOpen(true);
   };
 
@@ -387,7 +387,7 @@ export default function SettingsProfileScreen() {
                   value={draftCity}
                   onChangeText={setDraftCity}
                   style={styles.input}
-                  placeholder="Paris"
+                  placeholder="Enter your city"
                   placeholderTextColor={COLORS.mist}
                 />
               </View>

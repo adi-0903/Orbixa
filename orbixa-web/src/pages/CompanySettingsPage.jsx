@@ -796,29 +796,35 @@ export default function CompanySettingsPage({
                 <span className="text-[11px] text-slate-500">Annual receipts</span>
               </div>
               <div className="divide-y divide-[#EFF2F9]">
-                {INITIAL_INVOICES.map((inv) => (
-                  <div key={inv.id} className="py-2 flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                      <span className="mono font-bold text-slate-900">{inv.id}</span>
-                      <span className="text-slate-600">{inv.date} · {inv.plan}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="mono font-semibold text-slate-900">{inv.amount}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-bold">
-                        {inv.status}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleDownloadInvoice(inv)}
-                        className="p-1 rounded-md text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 transition-colors"
-                        title="Download invoice"
-                        aria-label={`Download ${inv.id}`}
-                      >
-                        <Download size={14} />
-                      </button>
-                    </div>
+                {INITIAL_INVOICES.length === 0 ? (
+                  <div className="py-5 text-center text-[12px] text-slate-500">
+                    No invoices yet.
                   </div>
-                ))}
+                ) : (
+                  INITIAL_INVOICES.map((inv) => (
+                    <div key={inv.id} className="py-2 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                        <span className="mono font-bold text-slate-900">{inv.id}</span>
+                        <span className="text-slate-600">{inv.date} · {inv.plan}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="mono font-semibold text-slate-900">{inv.amount}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-bold">
+                          {inv.status}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadInvoice(inv)}
+                          className="p-1 rounded-md text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 transition-colors"
+                          title="Download invoice"
+                          aria-label={`Download ${inv.id}`}
+                        >
+                          <Download size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </section>
           </div>

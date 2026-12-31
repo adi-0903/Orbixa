@@ -28,16 +28,18 @@ import { COLORS, FONTS } from '@/constants/orbixa-theme';
 export default function EmployeeLoginScreen() {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const { workspace, workspaceSlug, signInAsRole, showToast } = useOrbixa();
+  const { workspaceSlug, showToast } = useOrbixa();
   const [method, setMethod] = useState<'password' | 'otp'>('password');
-  const [email, setEmail] = useState('maya.sato@kestrel.co');
-  const [password, setPassword] = useState('demo1234');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
   const [showPw, setShowPw] = useState(false);
 
   const heroHeight = Math.max(230, Math.round(height * 0.34));
+  const workspaceLabel = workspaceSlug ? workspaceSlug.replace('.orbixa.app', '') : 'Company Workspace';
+  const workspaceInitials = workspaceSlug ? workspaceSlug.slice(0, 2).toUpperCase() : 'OX';
 
   const handleSubmit = () => {
     const clean = email.trim().toLowerCase();
@@ -47,7 +49,7 @@ export default function EmployeeLoginScreen() {
     }
     if (method === 'otp' && !otpSent) {
       setOtpSent(true);
-      showToast(`Preview 6-digit code sent to ${clean} (enter any 6 digits).`);
+      showToast('Backend authentication is required to send OTP codes.');
       return;
     }
     if (method === 'otp' && otp.trim().length !== 6) {
@@ -55,12 +57,10 @@ export default function EmployeeLoginScreen() {
       return;
     }
     if (method === 'password' && password.trim().length < 4) {
-      showToast('Enter at least 4 characters (demo mode).');
+      showToast('Enter your password.');
       return;
     }
-    const isMgr = clean.includes('maya') || clean.includes('hannah') || clean.includes('mgr');
-    signInAsRole(isMgr ? 'DEPT_MGR' : 'EMPLOYEE', clean);
-    router.replace('/(tabs)');
+    showToast('Authentication backend is not connected yet.');
   };
 
   return (
@@ -128,18 +128,18 @@ export default function EmployeeLoginScreen() {
             <View style={styles.wsCard}>
               <View style={styles.wsLeft}>
                 <View style={styles.wsBadge}>
-                  <Text style={styles.wsBadgeText}>{workspace.initials}</Text>
+                  <Text style={styles.wsBadgeText}>{workspaceInitials}</Text>
                 </View>
                 <View>
                   <View style={styles.wsNameRow}>
-                    <Text style={styles.wsName}>{workspace.name}</Text>
-                    <View style={styles.onlineDot} />
+                    <Text style={styles.wsName}>{workspaceLabel}</Text>
+                    {workspaceSlug ? <View style={styles.onlineDot} /> : null}
                   </View>
-                  <Text style={styles.wsUrl}>{workspaceSlug}</Text>
+                  <Text style={styles.wsUrl}>{workspaceSlug || 'Select your workspace'}</Text>
                 </View>
               </View>
               <Pressable onPress={() => router.push('/workspace-lookup')} style={styles.switchBtn}>
-                <Text style={styles.switchText}>Switch</Text>
+                <Text style={styles.switchText}>{workspaceSlug ? 'Switch' : 'Set'}</Text>
               </Pressable>
             </View>
 
@@ -240,26 +240,6 @@ export default function EmployeeLoginScreen() {
               </Pressable>
             </View>
 
-            {/* Demo quick-pick pills */}
-            <View style={styles.demoRow}>
-              <Pressable
-                onPress={() => setEmail('maya.sato@kestrel.co')}
-                style={[styles.demoPill, email.includes('maya') && styles.demoPillOn]}
-              >
-                <Text style={[styles.demoPillTxt, email.includes('maya') && styles.demoPillTxtOn]}>
-                  Manager Demo
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => setEmail('claire.moreau@kestrel.co')}
-                style={[styles.demoPill, email.includes('claire') && styles.demoPillOn]}
-              >
-                <Text style={[styles.demoPillTxt, email.includes('claire') && styles.demoPillTxtOn]}>
-                  Employee Demo
-                </Text>
-              </Pressable>
-            </View>
-
             {/* Primary Login pill CTA */}
             <Pressable
               onPress={handleSubmit}
@@ -327,7 +307,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 34,
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 24,
-    paddingTop: 26,
+    paddingTop: 28,
     shadowColor: '#1E1B4B',
     shadowOffset: { width: 0, height: -10 },
     shadowOpacity: 0.14,
@@ -340,7 +320,7 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     textAlign: 'center',
     letterSpacing: -0.7,
-    marginBottom: 18,
+    marginBottom: 20,
   },
   wsCard: {
     flexDirection: 'row',
@@ -351,7 +331,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F7FC',
     borderWidth: 1,
     borderColor: '#E2E8F0',
-    marginBottom: 16,
+    marginBottom: 18,
   },
   wsLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   wsBadge: {
@@ -384,7 +364,7 @@ const styles = StyleSheet.create({
     padding: 4,
     borderRadius: 99,
     backgroundColor: '#F1F5F9',
-    marginBottom: 16,
+    marginBottom: 18,
   },
   pillOpt: {
     flex: 1,
@@ -402,7 +382,7 @@ const styles = StyleSheet.create({
   },
   pillTxt: { fontSize: 13, fontWeight: '600', color: '#64748B' },
   pillTxtOn: { color: '#0F172A', fontWeight: '700' },
-  form: { gap: 13 },
+  form: { gap: 14 },
   fieldWrap: {
     height: 52,
     borderRadius: 14,
@@ -446,7 +426,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 14,
+    marginTop: 16,
   },
   rememberRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   checkbox: {
@@ -465,22 +445,10 @@ const styles = StyleSheet.create({
   },
   rememberText: { fontSize: 12.5, fontWeight: '500', color: '#475569' },
   forgot: { fontSize: 12.5, fontWeight: '700', color: '#4F46E5' },
-  demoRow: { flexDirection: 'row', gap: 8, marginTop: 16, justifyContent: 'center' },
-  demoPill: {
-    paddingHorizontal: 13,
-    paddingVertical: 7,
-    borderRadius: 99,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  demoPillOn: { backgroundColor: '#EEF2FF', borderColor: 'rgba(79,70,229,0.4)' },
-  demoPillTxt: { fontSize: 11.5, fontWeight: '600', color: '#64748B' },
-  demoPillTxtOn: { color: '#4F46E5', fontWeight: '700' },
   ctaShadow: {
     width: '100%',
     borderRadius: 99,
-    marginTop: 22,
+    marginTop: 28,
     shadowColor: '#4F46E5',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.34,

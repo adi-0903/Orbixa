@@ -11,16 +11,17 @@ import { useOrbixa } from '@/context/orbixa-context';
 import { COLORS } from '@/constants/orbixa-theme';
 
 export default function DepartmentOverviewScreen() {
-  const { workspace, deptSubTeams, deptInvites } = useOrbixa();
+  const { workspace, user, deptSubTeams, deptInvites } = useOrbixa();
   const totalSeats = deptSubTeams.reduce((s, t) => s + t.seats, 0);
+  const deptName = user?.dept || 'My Department';
 
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
       <BlueprintHeader
-        eyebrow={`${workspace.name} · Manager`}
+        eyebrow={`${workspace.name || 'Orbixa'} · Manager`}
         title="My Department"
-        subtitle={`Engineering · ${totalSeats} members`}
+        subtitle={`${deptName} · ${totalSeats} members`}
         onBack={() => router.back()}
         right={<StatusPill label="Manager" tone="indigo" />}
       />
@@ -54,7 +55,7 @@ export default function DepartmentOverviewScreen() {
             iconBg={COLORS.indigoSoft}
             iconColor={COLORS.indigo}
             title="Invite Someone"
-            sub="Request a new member for Engineering"
+            sub={`Request a new member for ${deptName}`}
             onPress={() => router.push('/dept/invite')}
           />
           <ActionRow

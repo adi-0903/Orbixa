@@ -4,7 +4,6 @@ import {
   ChannelItem,
   ChatMessage,
   Conversation,
-  DEMO_USERS,
   DeptInvite,
   DeptSubTeam,
   INITIAL_ACTIVITY,
@@ -18,7 +17,6 @@ import {
   MobileUser,
   PEOPLE,
   TaskItem,
-  UserRole,
   WORKSPACE,
 } from '@/data/mock-data';
 
@@ -47,7 +45,7 @@ interface OrbixaContextValue {
   markSplashSeen: () => void;
   unlockApp: () => void;
   lockApp: () => void;
-  signInAsRole: (role: UserRole, emailOverride?: string) => void;
+  signIn: (nextUser: MobileUser) => void;
   updateProfile: (patch: { name: string; phone: string; city: string }) => void;
   signOut: () => void;
 
@@ -62,7 +60,7 @@ interface OrbixaContextValue {
   markAllActivityRead: () => void;
   updateTaskStatus: (id: string, status: 'APPROVED' | 'DECLINED') => void;
   removeDevice: (id: string) => void;
-  linkDemoDevice: (label: string) => void;
+  linkDevice: (label: string) => void;
   markPeerVerified: (peerId: string) => void;
 
   addDeptInvite: (name: string, email: string, subTeam: string, role: 'EMPLOYEE' | 'DEPT_MGR') => void;
@@ -117,12 +115,11 @@ export function OrbixaProvider({ children }: { children: React.ReactNode }) {
     setIsLocked(true);
   }, []);
 
-  const signInAsRole = useCallback(
-    (role: UserRole, emailOverride?: string) => {
-      const base = DEMO_USERS[role];
-      setUser(emailOverride ? { ...base, email: emailOverride } : base);
+  const signIn = useCallback(
+    (nextUser: MobileUser) => {
+      setUser(nextUser);
       setIsLocked(false);
-      showToast(`Signed in as ${base.name} (${role === 'DEPT_MGR' ? 'Manager' : 'Employee'})`);
+      showToast(`Signed in as ${nextUser.name}.`);
     },
     [showToast]
   );
@@ -329,7 +326,7 @@ export function OrbixaProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
-  const linkDemoDevice = useCallback(
+  const linkDevice = useCallback(
     (label: string) => {
       if (devices.length >= 5) {
         showToast('Maximum of 5 devices reached.');
@@ -339,16 +336,16 @@ export function OrbixaProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         {
           id: `dev-${Date.now()}`,
-          name: label || 'iPad Air',
+          name: label || 'Linked Device',
           platform: 'iPadOS',
-          location: user?.city || 'Zurich, CH',
+          location: user?.city || '',
           lastActive: 'Just linked',
           keyId: `#D-${Math.floor(1000 + Math.random() * 8999)}`,
           current: false,
           trusted: true,
         },
       ]);
-      showToast(`Linked ${label || 'iPad Air'} (preview).`);
+      showToast(`Linked ${label || 'Linked Device'}.`);
     },
     [devices.length, user, showToast]
   );
@@ -473,7 +470,7 @@ export function OrbixaProvider({ children }: { children: React.ReactNode }) {
         markSplashSeen,
         unlockApp,
         lockApp,
-        signInAsRole,
+        signIn,
         updateProfile,
         signOut,
         sendDirectMessage,
@@ -486,7 +483,7 @@ export function OrbixaProvider({ children }: { children: React.ReactNode }) {
         markAllActivityRead,
         updateTaskStatus,
         removeDevice,
-        linkDemoDevice,
+        linkDevice,
         markPeerVerified,
         addDeptInvite,
         resendDeptInvite,
